@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Frutas cítricas frescas, direto do pomar para a sua casa.">
+  <meta name="description" content="Frutas cítricas e tropicais frescas, direto do pomar para a sua casa.">
   <title>Raiz Cítrica — do pomar para você</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,13 +23,13 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Frescor que vem da terra</p>
         <h1>O melhor do pomar,<br><em>perto de você.</em></h1>
-        <p class="hero-text">Frutas cítricas escolhidas no ponto certo, com sabor de verdade e origem que a gente conhece.</p>
+        <p class="hero-text">Cítricos, frutas tropicais e sabores da estação, escolhidos com carinho para a sua mesa.</p>
         <a class="button button-dark" href="#produtos">Conheça a feira <span>↓</span></a>
         <div class="hero-note"><span class="note-icon">✦</span><span>Pequenos produtores.<br>Grandes sabores.</span></div>
       </div>
       <div class="hero-art">
-        <img class="hero-photo" src="{% static 'images/pomar.webp' %}" alt="Laranjas maduras no galho de uma árvore cítrica">
-        <div class="art-caption">SAFRA DE VERÃO <span>·</span> 2026</div>
+        <img class="hero-photo" src="{% static 'images/hero-citrus.webp' %}" alt="Composição de laranja, limão, tangerina e toranja em fundo branco">
+        <div class="art-caption">18 FRUTAS <span>·</span> DA ESTAÇÃO</div>
       </div>
     </section>
     <section class="values" id="sobre">
@@ -38,7 +38,7 @@
       <div><span class="value-icon">♡</span><p><strong>Feito com cuidado</strong><br>Para quem valoriza o natural</p></div>
     </section>
     <section class="products-section" id="produtos">
-      <div class="section-heading"><div><p class="eyebrow">A feira da semana</p><h2>Sabores <em>da estação</em></h2></div><p class="section-intro">Cítricos selecionados com carinho.<br>Escolha os seus favoritos.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">A feira da semana</p><h2>Sabores <em>da estação</em></h2></div><p class="section-intro">Cítricos e outras frutas selecionados com carinho.<br>Escolha os seus favoritos.</p></div>
       <form class="filters" method="get" action="#produtos">
         <label class="search-box"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Buscar fruta..."></label>
         <div class="category-list"><a class="{% if not selected_category %}active{% endif %}" href="/?q={{ query }}#produtos">Todos</a>{% for item in categories %}<a class="{% if selected_category == item %}active{% endif %}" href="/?categoria={{ item|urlencode }}&q={{ query|urlencode }}#produtos">{{ item }}</a>{% endfor %}</div>
@@ -46,12 +46,29 @@
       <div class="product-grid">
         {% for product in products %}
         <article class="product-card"><div class="product-visual tone-{{ forloop.counter0|divisibleby:4|yesno:'one,two' }}"><img class="product-photo" src="{% static product.image %}" alt="{{ product.name }}" loading="lazy" decoding="async">{% if product.is_featured %}<span class="badge">Da estação</span>{% endif %}</div><div class="product-info"><div><h3>{{ product.name }}</h3><p>{{ product.variety|default:product.category }}</p></div><strong>R$ {{ product.price|floatformat:2 }}<small> / kg</small></strong></div></article>
-        {% empty %}<div class="empty-state">Ainda estamos preparando a feira. Volte em breve para conhecer nossos cítricos.</div>{% endfor %}
+        {% empty %}<div class="empty-state">Ainda estamos preparando a feira. Volte em breve para conhecer nossas frutas.</div>{% endfor %}
       </div>
       <p class="demo-note">Valores demonstrativos. Consulte disponibilidade e entrega na sua região.</p>
     </section>
     <section class="closing"><p class="eyebrow">Uma escolha mais natural</p><h2>Tem gosto de <em>pomar.</em></h2><p>Mais perto da origem, mais perto do que importa.</p><a href="#produtos" class="button button-light">Escolher minhas frutas <span>↗</span></a></section>
   </main>
-  <footer><a class="brand" href="/">✳ raiz<span>cítrica</span></a><p>Frescor de origem, todos os dias.</p><details class="photo-credits"><summary>Créditos das fotografias</summary><p>Fotos do Pexels: <a href="https://www.pexels.com/photo/a-close-up-photo-of-orange-fruits-5648228/" target="_blank" rel="noopener">Fauzan</a>, <a href="https://www.pexels.com/photo/selective-focus-of-lemon-25288444/" target="_blank" rel="noopener">Ilo Frey</a>, <a href="https://www.pexels.com/photo/fresh-green-limes-close-up-in-vibrant-detail-30863092/" target="_blank" rel="noopener">Nanda Mends</a>, <a href="https://www.pexels.com/photo/sliced-citrus-fruits-in-close-up-photography-12132222/" target="_blank" rel="noopener">Veran Stanojevic</a>, <a href="https://www.pexels.com/photo/fresh-mandarin-fruits-11567687/" target="_blank" rel="noopener">Dyon Siregar</a>, <a href="https://www.pexels.com/photo/close-up-photon-of-a-yellow-pomelo-fruit-7214312/" target="_blank" rel="noopener">Hanna Pad</a>, <a href="https://www.pexels.com/photo/sliced-orange-fruits-1002778/" target="_blank" rel="noopener">freestocks.org</a> e <a href="https://www.pexels.com/photo/vibrant-orange-citrus-fruits-on-tree-branch-32422292/" target="_blank" rel="noopener">Emilio Sánchez Hernández</a>.</p></details><small>© 2026 Raiz Cítrica · Projeto demonstrativo</small></footer>
+  <footer><a class="brand" href="/">✳ raiz<span>cítrica</span></a><p>Frescor de origem, todos os dias.</p><details class="photo-credits"><summary>Créditos das fotografias</summary><p>Imagens obtidas no Wikimedia Commons; cada foto permanece vinculada à página original e à respectiva licença.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Orange_Fruit_Close-up.jpg" target="_blank" rel="noopener">Orange Fruit Close-up.jpg</a> — freestock.ca, CC BY-SA 3.0 (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lemon-Whole-Split.jpg" target="_blank" rel="noopener">Lemon-Whole-Split.jpg</a> — Evan-Amos, Public domain (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg" target="_blank" rel="noopener">Lime-Whole-Split.jpg</a> — Evan-Amos, CC0 (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Citrus_lime.png" target="_blank" rel="noopener">Citrus lime.png</a> — The original Uploader was Oven Fresh at English Wikipedia, Public domain (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Limes_with_halves.jpg" target="_blank" rel="noopener">Limes with halves.jpg</a> — Jiafei Slay Queen, CC0 (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mandarine_sur_fond_blanc.jpg" target="_blank" rel="noopener">Mandarine sur fond blanc.jpg</a> — Filo gèn', CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Citrus_bergamia_fructus.jpg" target="_blank" rel="noopener">Citrus bergamia fructus.jpg</a> — Rillke, CC BY-SA 3.0 (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Clementine_orange.jpg" target="_blank" rel="noopener">Clementine orange.jpg</a> — Petr Kratochvil, CC0 (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Grapefruit-Whole-%26-Split.jpg" target="_blank" rel="noopener">Grapefruit-Whole-&-Split.jpg</a> — Evan-Amos, Public domain (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg" target="_blank" rel="noopener">Pomelo fruit.jpg</a> — Ivar Leidus, CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Balady_citron_(Braverman_cultivar).jpg" target="_blank" rel="noopener">Balady citron (Braverman cultivar).jpg</a> — Yankelowitz, Public domain (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Acerola_cherry.jpg" target="_blank" rel="noopener">Acerola cherry.jpg</a> — Cchristl, CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pineapple_on_White_Background_(51942745849).jpg" target="_blank" rel="noopener">Pineapple on White Background (51942745849).jpg</a> — Dejan Krsmanovic, CC BY 2.0 (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Passiflora_passion_fruit_cross_section_with_white_background.jpg" target="_blank" rel="noopener">Passiflora passion fruit cross section with white background.jpg</a> — Hans B. at Dutch Wikipedia, Public domain (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Red-Plums.jpg" target="_blank" rel="noopener">Red-Plums.jpg</a> — Evan-Amos, CC0 (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Blackberry_(Rubus_fruticosus).jpg" target="_blank" rel="noopener">Blackberry (Rubus fruticosus).jpg</a> — Ivar Leidus, CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cashew_Brazil_fruit_1.jpg" target="_blank" rel="noopener">Cashew Brazil fruit 1.jpg</a> — Eric Gaba ( Sting - fr:Sting ), CC BY-SA 3.0 (<a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">licença</a>).</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Whole_kiwifruit_on_white_background.jpg" target="_blank" rel="noopener">Whole kiwifruit on white background.jpg</a> — Boris Stumpf, CC0 (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">licença</a>).</li></ul></details><small>© 2026 Raiz Cítrica · Projeto demonstrativo</small></footer>
 </body>
 </html>
