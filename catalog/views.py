@@ -11,7 +11,7 @@ def home(request):
         products = products.filter(Q(name__icontains=query) | Q(variety__icontains=query))
     if category:
         products = products.filter(category=category)
-    categories = Product.objects.filter(is_available=True).values_list("category", flat=True).distinct()
+    categories = Product.objects.filter(is_available=True).order_by("category").values_list("category", flat=True).distinct()
     return render(request, "catalog/home.html", {
         "products": products,
         "categories": categories,
