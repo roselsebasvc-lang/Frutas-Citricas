@@ -27,10 +27,9 @@
         <a class="button button-dark" href="#produtos">Conheça a feira <span>↓</span></a>
         <div class="hero-note"><span class="note-icon">✦</span><span>Pequenos produtores.<br>Grandes sabores.</span></div>
       </div>
-      <div class="hero-art" aria-label="Ilustração de frutas cítricas">
-        <div class="sun"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div>
-        <div class="fruit fruit-orange"><span>✳</span></div><div class="fruit fruit-lemon"><span>✳</span></div>
-        <div class="fruit fruit-lime"><span>✳</span></div><div class="art-caption">SAFRA DE VERÃO <span>·</span> 2026</div>
+      <div class="hero-art">
+        <img class="hero-photo" src="{% static 'images/pomar.webp' %}" alt="Laranjas maduras no galho de uma árvore cítrica">
+        <div class="art-caption">SAFRA DE VERÃO <span>·</span> 2026</div>
       </div>
     </section>
     <section class="values" id="sobre">
@@ -46,13 +45,13 @@
       </form>
       <div class="product-grid">
         {% for product in products %}
-        <article class="product-card"><div class="product-visual tone-{{ forloop.counter0|divisibleby:4|yesno:'one,two' }}"><span class="product-emoji">{{ product.emoji }}</span>{% if product.is_featured %}<span class="badge">Da estação</span>{% endif %}</div><div class="product-info"><div><h3>{{ product.name }}</h3><p>{{ product.variety|default:product.category }}</p></div><strong>R$ {{ product.price|floatformat:2 }}<small> / kg</small></strong></div></article>
+        <article class="product-card"><div class="product-visual tone-{{ forloop.counter0|divisibleby:4|yesno:'one,two' }}"><img class="product-photo" src="{% static product.image %}" alt="{{ product.name }}" loading="lazy" decoding="async">{% if product.is_featured %}<span class="badge">Da estação</span>{% endif %}</div><div class="product-info"><div><h3>{{ product.name }}</h3><p>{{ product.variety|default:product.category }}</p></div><strong>R$ {{ product.price|floatformat:2 }}<small> / kg</small></strong></div></article>
         {% empty %}<div class="empty-state">Ainda estamos preparando a feira. Volte em breve para conhecer nossos cítricos.</div>{% endfor %}
       </div>
       <p class="demo-note">Valores demonstrativos. Consulte disponibilidade e entrega na sua região.</p>
     </section>
     <section class="closing"><p class="eyebrow">Uma escolha mais natural</p><h2>Tem gosto de <em>pomar.</em></h2><p>Mais perto da origem, mais perto do que importa.</p><a href="#produtos" class="button button-light">Escolher minhas frutas <span>↗</span></a></section>
   </main>
-  <footer><a class="brand" href="/">✳ raiz<span>cítrica</span></a><p>Frescor de origem, todos os dias.</p><small>© 2026 Raiz Cítrica · Projeto demonstrativo</small></footer>
+  <footer><a class="brand" href="/">✳ raiz<span>cítrica</span></a><p>Frescor de origem, todos os dias.</p><details class="photo-credits"><summary>Créditos das fotografias</summary><p>Fotos do Pexels: <a href="https://www.pexels.com/photo/a-close-up-photo-of-orange-fruits-5648228/" target="_blank" rel="noopener">Fauzan</a>, <a href="https://www.pexels.com/photo/selective-focus-of-lemon-25288444/" target="_blank" rel="noopener">Ilo Frey</a>, <a href="https://www.pexels.com/photo/fresh-green-limes-close-up-in-vibrant-detail-30863092/" target="_blank" rel="noopener">Nanda Mends</a>, <a href="https://www.pexels.com/photo/sliced-citrus-fruits-in-close-up-photography-12132222/" target="_blank" rel="noopener">Veran Stanojevic</a>, <a href="https://www.pexels.com/photo/fresh-mandarin-fruits-11567687/" target="_blank" rel="noopener">Dyon Siregar</a>, <a href="https://www.pexels.com/photo/close-up-photon-of-a-yellow-pomelo-fruit-7214312/" target="_blank" rel="noopener">Hanna Pad</a>, <a href="https://www.pexels.com/photo/sliced-orange-fruits-1002778/" target="_blank" rel="noopener">freestocks.org</a> e <a href="https://www.pexels.com/photo/vibrant-orange-citrus-fruits-on-tree-branch-32422292/" target="_blank" rel="noopener">Emilio Sánchez Hernández</a>.</p></details><small>© 2026 Raiz Cítrica · Projeto demonstrativo</small></footer>
 </body>
 </html>
