@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frutas cítricas frescas, direto do pomar para a sua casa.">
+  <title>Raiz Cítrica — do pomar para você</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <div class="announcement">Colheita fresca da semana · entrega para sua região</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Raiz Cítrica, página inicial"><span class="brand-mark">✳</span> raiz<span>cítrica</span></a>
+    <nav aria-label="Navegação principal"><a href="#produtos">Produtos</a><a href="#sobre">Nossa origem</a></nav>
+    <a class="header-link" href="#produtos">Ver a feira <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Frescor que vem da terra</p>
+        <h1>O melhor do pomar,<br><em>perto de você.</em></h1>
+        <p class="hero-text">Frutas cítricas escolhidas no ponto certo, com sabor de verdade e origem que a gente conhece.</p>
+        <a class="button button-dark" href="#produtos">Conheça a feira <span>↓</span></a>
+        <div class="hero-note"><span class="note-icon">✦</span><span>Pequenos produtores.<br>Grandes sabores.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustração de frutas cítricas">
+        <div class="sun"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div>
+        <div class="fruit fruit-orange"><span>✳</span></div><div class="fruit fruit-lemon"><span>✳</span></div>
+        <div class="fruit fruit-lime"><span>✳</span></div><div class="art-caption">SAFRA DE VERÃO <span>·</span> 2026</div>
+      </div>
+    </section>
+    <section class="values" id="sobre">
+      <div><span class="value-icon">⌁</span><p><strong>Direto do produtor</strong><br>Da roça, sem atalhos</p></div>
+      <div><span class="value-icon">☼</span><p><strong>Colhido no tempo certo</strong><br>Mais frescor em cada fruta</p></div>
+      <div><span class="value-icon">♡</span><p><strong>Feito com cuidado</strong><br>Para quem valoriza o natural</p></div>
+    </section>
+    <section class="products-section" id="produtos">
+      <div class="section-heading"><div><p class="eyebrow">A feira da semana</p><h2>Sabores <em>da estação</em></h2></div><p class="section-intro">Cítricos selecionados com carinho.<br>Escolha os seus favoritos.</p></div>
+      <form class="filters" method="get" action="#produtos">
+        <label class="search-box"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Buscar fruta..."></label>
+        <div class="category-list"><a class="{% if not selected_category %}active{% endif %}" href="/?q={{ query }}#produtos">Todos</a>{% for item in categories %}<a class="{% if selected_category == item %}active{% endif %}" href="/?categoria={{ item|urlencode }}&q={{ query|urlencode }}#produtos">{{ item }}</a>{% endfor %}</div>
+      </form>
+      <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card"><div class="product-visual tone-{{ forloop.counter0|divisibleby:4|yesno:'one,two' }}"><span class="product-emoji">{{ product.emoji }}</span>{% if product.is_featured %}<span class="badge">Da estação</span>{% endif %}</div><div class="product-info"><div><h3>{{ product.name }}</h3><p>{{ product.variety|default:product.category }}</p></div><strong>R$ {{ product.price|floatformat:2 }}<small> / kg</small></strong></div></article>
+        {% empty %}<div class="empty-state">Ainda estamos preparando a feira. Volte em breve para conhecer nossos cítricos.</div>{% endfor %}
+      </div>
+      <p class="demo-note">Valores demonstrativos. Consulte disponibilidade e entrega na sua região.</p>
+    </section>
+    <section class="closing"><p class="eyebrow">Uma escolha mais natural</p><h2>Tem gosto de <em>pomar.</em></h2><p>Mais perto da origem, mais perto do que importa.</p><a href="#produtos" class="button button-light">Escolher minhas frutas <span>↗</span></a></section>
+  </main>
+  <footer><a class="brand" href="/">✳ raiz<span>cítrica</span></a><p>Frescor de origem, todos os dias.</p><small>© 2026 Raiz Cítrica · Projeto demonstrativo</small></footer>
+</body>
+</html>
